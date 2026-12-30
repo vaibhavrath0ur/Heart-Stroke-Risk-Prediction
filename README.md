@@ -1,46 +1,300 @@
-# Heart Health Risk Estimator
+# 🫀 Heart Disease Prediction Using Machine Learning
 
-A Streamlit demonstration app using a saved Logistic Regression classifier trained on the `HeartDisease` target in `heart.csv`.
+A Machine Learning-based web application that predicts the possibility of heart disease based on different health-related parameters. The application uses a trained Logistic Regression model and provides an interactive interface developed using Streamlit.
 
-> **Important:** This is an educational machine-learning project, not a medical device. It does not diagnose heart disease or predict stroke, and must not be used for medical decisions.
+## 🚀 Live Application
 
-## Project files
+**Try the deployed application here:**
 
-- `app.py` — Streamlit user interface and prediction flow
-- `Logistic_Regression_heart.pkl` — trained Logistic Regression model
-- `scaler.pkl` — fitted StandardScaler used during training
-- `columns.pkl` — expected one-hot encoded feature order
-- `heart.csv` — source dataset
-- `Heartdisease.ipynb` — exploration, preprocessing and model training notebook
+🔗 [Heart Disease Prediction – Live Demo](https://heart-stroke-risk-prediction-kgpznfxpwxrj5ywdigdr75.streamlit.app/)
 
-## Run locally
+The application is deployed using **Streamlit Community Cloud** and can be accessed directly through a web browser.
 
-Python 3.10+ is recommended. Use the same scikit-learn version used to create the pickle files (1.9.0) to avoid model compatibility issues.
+---
+
+## 📌 Project Overview
+
+Heart disease is one of the major health concerns worldwide. Early identification of potential risk factors can help people understand the importance of monitoring their heart health.
+
+This project demonstrates how Machine Learning can be used to classify the possibility of heart disease based on patient health information.
+
+The application collects different health parameters from users, preprocesses the input data, and passes it to a trained Logistic Regression model to generate a prediction.
+
+The application also displays the model's estimated probability for the positive class and allows users to view the processed input values.
+
+**Note:** This project focuses on heart disease classification, not stroke prediction.
+
+---
+
+## 🎯 Project Objectives
+
+- Develop a Machine Learning model for heart disease classification.
+- Understand and preprocess healthcare-related data.
+- Apply Logistic Regression for binary classification.
+- Perform feature encoding and standardization.
+- Build an interactive frontend using Streamlit.
+- Integrate the trained Machine Learning model with the web application.
+- Deploy the application using Streamlit Community Cloud.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine Learning and preprocessing |
+| Logistic Regression | Classification algorithm |
+| StandardScaler | Feature scaling |
+| Joblib | Saving and loading trained model files |
+| Streamlit | Interactive web application |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Jupyter Notebook | Model development and experimentation |
+| Git & GitHub | Version control and project hosting |
+
+---
+
+## 📊 Dataset Information
+
+The project uses a Heart Disease dataset containing **918 records and 12 columns**, including the target variable.
+
+The dataset contains patient information and different medical measurements used to train the classification model.
+
+### Input Features
+
+The model uses the following parameters:
+
+| Feature | Description |
+|---|---|
+| Age | Age of the patient |
+| Sex | Gender of the patient |
+| ChestPainType | Type of chest pain |
+| RestingBP | Resting blood pressure |
+| Cholesterol | Serum cholesterol level |
+| FastingBS | Whether fasting blood sugar is above 120 mg/dL |
+| RestingECG | Resting electrocardiogram results |
+| MaxHR | Maximum heart rate achieved |
+| ExerciseAngina | Exercise-induced angina |
+| Oldpeak | ST depression induced by exercise |
+| ST_Slope | Slope of the peak exercise ST segment |
+
+### Target Variable
+
+The target column is `HeartDisease`.
+
+- **0:** No heart disease
+- **1:** Heart disease
+
+The dataset contains 508 positive-class records and 410 negative-class records.
+
+---
+
+## 🤖 Machine Learning Model
+
+The project uses **Logistic Regression**, a supervised Machine Learning algorithm used for binary classification.
+
+### Model Development Process
+
+1. Import the dataset using Pandas.
+2. Perform initial data exploration and analysis.
+3. Check the dataset for missing values and duplicate records.
+4. Separate independent variables and the target variable.
+5. Convert categorical features into numerical representations using One-Hot Encoding.
+6. Split the dataset into training and testing sets.
+7. Apply StandardScaler for feature scaling.
+8. Train the Logistic Regression model.
+9. Evaluate the model using the testing dataset.
+10. Save the trained model and preprocessing components using Joblib.
+
+### Preprocessing Techniques
+
+**1. One-Hot Encoding**
+
+Categorical variables such as Sex, ChestPainType, RestingECG, ExerciseAngina and ST_Slope are converted into numerical columns.
+
+**2. Feature Scaling**
+
+StandardScaler is used to standardize numerical features before passing them to the Logistic Regression model.
+
+**3. Model Prediction**
+
+The trained model predicts one of two classes:
+
+- Class 0 – No heart disease
+- Class 1 – Heart disease
+
+The application also displays the model's estimated probability for class 1.
+
+---
+
+## ✨ Application Features
+
+- Interactive and user-friendly Streamlit interface.
+- Modern medical-themed frontend design.
+- Organized patient information input sections.
+- Input fields for different health-related parameters.
+- Integration with a trained Logistic Regression model.
+- Automatic input preprocessing and feature scaling.
+- Heart disease classification results.
+- Model-estimated probability display.
+- Option to view the encoded values passed to the model.
+- Online deployment using Streamlit Community Cloud.
+
+---
+
+## 📂 Project Structure
+
+```text
+Heart-Stroke-Risk-Prediction/
+│
+├── app.py
+│
+├── Heartdisease.ipynb
+│
+├── heart.csv
+│
+├── Logistic_Regression_heart.pkl
+├── scaler.pkl
+├── columns.pkl
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+### Important Files
+
+- `app.py` – Main Streamlit application containing the frontend and prediction functionality.
+- `Heartdisease.ipynb` – Jupyter Notebook containing data exploration, preprocessing, model training and evaluation.
+- `heart.csv` – Dataset used for Machine Learning.
+- `Logistic_Regression_heart.pkl` – Saved trained Logistic Regression model.
+- `scaler.pkl` – Saved StandardScaler used during model training.
+- `columns.pkl` – Saved feature-column order required for prediction.
+- `requirements.txt` – Contains the Python libraries required to run the application.
+- `.gitignore` – Specifies files and folders that should not be tracked by Git.
+
+---
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project on your local computer.
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Heart-Stroke-Risk-Prediction
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Windows PowerShell:
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
 ```
 
-If PowerShell blocks activation, run `python -m pip install -r requirements.txt` and `python -m streamlit run app.py` from a terminal where Python is available; activation is optional.
+### 5. Install Required Dependencies
 
-## Deploy on Streamlit Community Cloud
+```bash
+python -m pip install -r requirements.txt
+```
 
-1. Push this project to a GitHub repository. Keep `app.py`, `requirements.txt`, and all three `.pkl` files in the repository root (or adjust the paths in `app.py`).
-2. Open https://share.streamlit.io/ and sign in with GitHub.
-3. Choose **Create app**, select the repository and branch, and set the main file path to `app.py`.
-4. Deploy. Streamlit Cloud installs packages from `requirements.txt` and starts the app.
-5. Open the app URL and test a few inputs. Check the deployment logs if a dependency or pickle-loading error occurs.
+### 6. Run the Streamlit Application
 
-Do not commit credentials, private patient information, or other sensitive data. The current app does not need API keys or secrets.
+```bash
+streamlit run app.py
+```
 
-## Important model-validation note
+### 7. Open the Application
 
-In the notebook, the test set is currently scaled using `scaler.fit_transform(X_test)`. That fits a second scaler on the test set and makes the reported evaluation inconsistent with the model's training transformation. Use `scaler.transform(X_test)` instead, and rerun the evaluation before reporting model performance. The saved scaler is fitted on the training data, which is the scaler the app uses.
+After running the command, open the following URL in your browser:
+
+```text
+http://localhost:8501
+```
+
+The application will now be available locally.
+
+---
+
+## 🌐 Deployment
+
+The project is deployed using **Streamlit Community Cloud**.
+
+### Deployment Steps
+
+1. Upload the complete project to a GitHub repository.
+2. Visit [Streamlit Community Cloud](https://share.streamlit.io/).
+3. Sign in using your GitHub account.
+4. Click on Create App.
+5. Select the GitHub repository and branch.
+6. Set `app.py` as the main application file.
+7. Click Deploy.
+8. After successful deployment, Streamlit provides a public application URL.
+
+### Live Project
+
+🔗 https://heart-stroke-risk-prediction-kgpznfxpwxrj5ywdigdr75.streamlit.app/
+
+---
+
+## 📦 Requirements
+
+The project uses the following Python dependencies:
+
+```text
+streamlit>=1.40,<2
+pandas>=2.2,<3
+joblib>=1.4,<2
+scikit-learn==1.9.0
+```
+
+The scikit-learn version is pinned to match the version used to create the saved model and scaler files.
+
+---
+
+## 🔮 Future Improvements
+
+Some improvements that can be considered in future versions include:
+
+- Comparing multiple classification algorithms such as Random Forest, SVM and KNN.
+- Improving model performance through hyperparameter tuning.
+- Adding a confusion matrix and classification report.
+- Implementing ROC-AUC evaluation and visualization.
+- Adding feature importance and model interpretability.
+- Improving input validation and user experience.
+- Evaluating the model using additional and more diverse datasets.
+- Integrating clinically validated prediction methods if the project is developed further for healthcare applications.
+
+---
+
+## ⚠️ Disclaimer
+
+This application is developed for educational and Machine Learning demonstration purposes only.
+
+It is not a clinically validated medical device and does not provide a medical diagnosis or clinically validated personal risk assessment. The model's output should not be used to make healthcare decisions or replace professional medical advice.
+
+---
+
+## 👨‍💻 Author
+
+Developed as a Machine Learning project to explore the application of Logistic Regression in healthcare-related classification problems.
+
+**Technologies:** Python | Machine Learning | Logistic Regression | Scikit-learn | Streamlit
+
+
